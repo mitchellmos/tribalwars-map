@@ -3,6 +3,7 @@ using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Drawing.Processing;
 using SixLabors.ImageSharp.PixelFormats;
 using SixLabors.ImageSharp.Processing;
+using System.Globalization;
 using TWAUMM.Utility;
 using TWAUMM.Villages;
 
@@ -89,10 +90,11 @@ namespace TWAUMM.Draw
         {
             var font = Fonts.Instance.GetFont("Arial Unicode MS", 14.0f);
 
-            var dateTime = DateTime.UtcNow.ToString("f");
+            var dateTime = DateTime.UtcNow.ToString("dddd, dd MMMM yyyy HH:mm", CultureInfo.InvariantCulture);
 
             DrawImageText(img, world, font, new PointF(15, 5), HorizontalAlignment.Left, whiteColor);
             DrawImageText(img, mapname, font, new PointF(200, 5), HorizontalAlignment.Left, whiteColor);
+            DrawImageText(img, "by Superdog", font, new PointF(780, 5), HorizontalAlignment.Left, whiteColor);
             DrawImageText(img, dateTime, font, new PointF(1000, 5), HorizontalAlignment.Left, whiteColor);
         }
 
@@ -100,10 +102,11 @@ namespace TWAUMM.Draw
         {
             var font = Fonts.Instance.GetFont("Arial Unicode MS", 14.0f);
 
-            var dateTime = DateTime.UtcNow.ToString("f");
+            var dateTime = DateTime.UtcNow.ToString("dddd, dd MMMM yyyy HH:mm", CultureInfo.InvariantCulture);
 
             DrawImageText(img, world, font, new PointF(15, 5), HorizontalAlignment.Left, whiteColor);
             DrawImageText(img, mapname, font, new PointF(200, 5), HorizontalAlignment.Left, whiteColor);
+            DrawImageText(img, "by Superdog", font, new PointF(530, 5), HorizontalAlignment.Left, whiteColor);
             DrawImageText(img, dateTime, font, new PointF(750, 5), HorizontalAlignment.Left, whiteColor);
         }
 
