@@ -1,3 +1,6 @@
 .vs/
+*.txt.gz
 bin/
+maps/
 TWAUMM/obj
+.DS_Store

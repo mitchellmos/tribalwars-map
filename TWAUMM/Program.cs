@@ -9,16 +9,16 @@ namespace TWAUMM.Program
         {
             var config = Config.Instance;
 
-            while (true)
-            {
-                DelayToNextDay();
+            //while (true)
+            //{
+              //  DelayToNextDay();
                 config.RefreshConfig();
                 if (!Directory.Exists(config.GetConfigInfo()?.outputDir))
                 {
                     Directory.CreateDirectory(config.GetConfigInfo()?.outputDir);
                 }
                 IterateWorlds();
-            }
+          //  }
         }
 
         /// <summary>
