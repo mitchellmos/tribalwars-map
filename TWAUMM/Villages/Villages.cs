@@ -99,15 +99,9 @@ namespace TWAUMM.Villages
                 }
             }
 
-            if (lowestXCoordVillage > 399)
-            {
-                _zoom = 4.0f;
-            }
-            else if (lowestXCoordVillage > 299)
-            {
-                _zoom = 2.0f;
-            }
-            else
+            _zoom = (float)Math.Round(500f / (530 - lowestXCoordVillage), 1, MidpointRounding.AwayFromZero);
+            
+            if (_zoom < 1.0f)
             {
                 _zoom = 1.0f;
             }
