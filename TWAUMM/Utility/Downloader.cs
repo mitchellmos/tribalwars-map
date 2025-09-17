@@ -1,14 +1,51 @@
+using System.Net;
+
 namespace TWAUMM.Utility
 {
-    public class Downloader
+    public static class Downloader
     {
-        private static HttpClient client = new HttpClient();
+        // Reuse one HttpClient
+        private static readonly HttpClient _http = new HttpClient(new HttpClientHandler
+        {
+            AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate
+        })
+        {
+            Timeout = TimeSpan.FromSeconds(30)
+        };
 
         public static async Task DownloadFile(string uri, string filepath)
         {
-            var response = await client.GetStreamAsync(uri);
-            using var fstream = new FileStream(filepath, FileMode.Create);
-            response.CopyTo(fstream);
+            Console.WriteLine($"[Downloader] GET {uri} -> {filepath}");
+
+            try
+            {
+                using var resp = await _http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead);
+                Console.WriteLine($"[Downloader] Status {(int)resp.StatusCode} {resp.ReasonPhrase} for {uri}");
+
+                resp.EnsureSuccessStatusCode();
+
+                // Safe directory creation
+                var dir = Path.GetDirectoryName(filepath);
+                if (!string.IsNullOrEmpty(dir))
+                {
+                    Directory.CreateDirectory(dir);
+                }
+                else
+                {
+                    Console.WriteLine($"[Downloader][WARN] No directory in '{filepath}'. Writing to CWD: {Environment.CurrentDirectory}");
+                }
+
+                await using var stream = await resp.Content.ReadAsStreamAsync();
+                await using var fs = File.Create(filepath);
+                await stream.CopyToAsync(fs);
+
+                Console.WriteLine($"[Downloader] SAVED {filepath}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[Downloader] ERROR for {uri}: {ex.GetType().Name} - {ex.Message}");
+                throw;
+            }
         }
     }
 }
