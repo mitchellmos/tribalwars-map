@@ -4,6 +4,14 @@
     {
       "world": "en144.tribalwars.net",
       "duration": 1
+    },
+    {
+      "world": "en148.tribalwars.net",
+      "duration": 1
+    },
+    {
+      "world": "en149.tribalwars.net",
+      "duration": 1
     }
   ],
   "colors": [
