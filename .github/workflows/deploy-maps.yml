@@ -14,8 +14,8 @@ concurrency:
 env:
   # 🔧 EDIT THESE to match your setup
   DOTNET_VERSION: "7.0.x"                        # or 8.0.x if you upgraded
-  GENERATOR_CSProj: "TWAUMM/TWAUMM.csproj"       # path to your csproj
-  GENERATOR_OUTPUT: "TWAUMM/maps"                # folder where PNGs end up
+  GENERATOR_CSProj: "TWAUMM.csproj"              # path to your csproj
+  GENERATOR_OUTPUT: "maps"                       # folder where PNGs end up
   TARGET_REPO: "mitchellmos/maps-website"        # website repo (owner/name)
   TARGET_BRANCH: "main"                          # branch to push to
   TARGET_PATH_IN_WEBSITE: "maps"                 # destination folder in website repo
@@ -46,7 +46,10 @@ jobs:
       - name: Run generator (produces PNGs)
         working-directory: generator
         run: |
-          dotnet run --project "${GENERATOR_CSProj}" -c Release
+          # Run from the TWAUMM directory where config.json and arialuni.ttf are located
+          cd TWAUMM
+          dotnet run -c Release
+          cd ..
           test -d "${GENERATOR_OUTPUT}"
           echo "PNG count: $(find "${GENERATOR_OUTPUT}" -type f -name '*.png' | wc -l)"
 
