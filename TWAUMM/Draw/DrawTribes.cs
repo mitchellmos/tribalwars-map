@@ -43,11 +43,11 @@ namespace TWAUMM.Draw
                 }
                 if (sidebarTopTextFunc != null && sidebarBottomTextFunc != null)
                 {
-                    Common.DrawImageTopInformation<Tribe>(img, tribe.Value.name, tribe.Value, sidebarTopTextFunc, sidebarBottomTextFunc, tribe.Key - 1, color);
+                    Common.DrawImageTopInformation<Tribe>(img, tribe.Value.tag, tribe.Value, sidebarTopTextFunc, sidebarBottomTextFunc, tribe.Key - 1, color);
                 }
             }
 
-            Common.DrawKontinentDetails(img, worldLength, kLength, partialK);
+            Common.DrawContinentDetails(img, worldLength, kLength, partialK);
         }
 
         private static void DrawTopTribesMap(string world, Dictionary<UInt64, Tribe> tribes, Func<Tribe, string> sidebarTopTextFunc, Func<Tribe, string> sidebarBottomTextFunc, string mapName, string filename)
@@ -203,7 +203,7 @@ namespace TWAUMM.Draw
             img.Dispose();
         }
 
-        public static void DrawTopKontinentTribes(string world)
+        public static void DrawTopContinentTribes(string world)
         {
             Image img = new Image<Rgba32>(1000, 1030);
             var configInfo = Config.Instance.GetConfigInfo();
@@ -223,69 +223,69 @@ namespace TWAUMM.Draw
 
             List<UInt64> drawnTribeRanks = new List<UInt64>();
 
-            var startKontinentNumber = (byte)(Math.Ceiling((10.0f - worldLength) / 2.0f));
-            var endKontinentNumber = (byte)(10 - startKontinentNumber);
+            var startContinentNumber = (byte)(Math.Ceiling((10.0f - worldLength) / 2.0f));
+            var endContinentNumber = (byte)(10 - startContinentNumber);
             var colorIndex = 0;
 
-            for (var yKontinentNumber = startKontinentNumber; yKontinentNumber < endKontinentNumber; yKontinentNumber++)
+            for (var yContinentNumber = startContinentNumber; yContinentNumber < endContinentNumber; yContinentNumber++)
             {
-                for (var xKontinentNumber = startKontinentNumber; xKontinentNumber < endKontinentNumber; xKontinentNumber++)
+                for (var xContinentNumber = startContinentNumber; xContinentNumber < endContinentNumber; xContinentNumber++)
                 {
-                    UInt64 kontinent = (UInt64)(yKontinentNumber * 10 + xKontinentNumber);
-                    var kontinentTopTribes = Tribes.Tribes.Instance.GetTopKTribes(kontinent);
-                    if (kontinentTopTribes.Count <= 0)
+                    UInt64 continent = (UInt64)(yContinentNumber * 10 + xContinentNumber);
+                    var continentTopTribes = Tribes.Tribes.Instance.GetTopKTribes(continent);
+                    if (continentTopTribes.Count <= 0)
                     {
                         continue;
                     }
 
-                    if (!drawnTribeRanks.Contains(kontinentTopTribes[1].rank))
+                    if (!drawnTribeRanks.Contains(continentTopTribes[1].rank))
                     {
                         var configColor = configInfo?.colors[colorIndex];
                         Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2]);
                         var outlineColor = zoom < 2.0f ? color : Common.charcoalColor;
 
-                        foreach (var player in kontinentTopTribes[1].players)
+                        foreach (var player in continentTopTribes[1].players)
                         {
                             Common.DrawPlayerVillages(img, player.villages, zoom, 1, outlineColor);
                         }
-                        foreach (var player in kontinentTopTribes[1].players)
+                        foreach (var player in continentTopTribes[1].players)
                         {
                             Common.DrawPlayerVillages(img, player.villages, zoom, 0, color);
                         }
 
                         colorIndex++;
-                        drawnTribeRanks.Add(kontinentTopTribes[1].rank);
+                        drawnTribeRanks.Add(continentTopTribes[1].rank);
                     }
                 }
             }
 
-            Common.DrawKontinentDetails(img, worldLength, kLength, partialK);
+            Common.DrawContinentDetails(img, worldLength, kLength, partialK);
 
-            // draw each kontinent's top two tribe percentage information after drawing villages
+            // draw each continent's top two tribe percentage information after drawing villages
             // this avoids the possibility that a tribe's villages might overlap the details
             var firstFont = Fonts.Instance.GetFont("Arial Unicode MS", 10 + zoom, FontStyle.Regular);
             var secondFont = Fonts.Instance.GetFont("Arial Unicode MS", 8 + zoom, FontStyle.Regular);
-            for (var yKontinentNumber = startKontinentNumber; yKontinentNumber < endKontinentNumber; yKontinentNumber++)
+            for (var yContinentNumber = startContinentNumber; yContinentNumber < endContinentNumber; yContinentNumber++)
             {
-                for (var xKontinentNumber = startKontinentNumber; xKontinentNumber < endKontinentNumber; xKontinentNumber++)
+                for (var xContinentNumber = startContinentNumber; xContinentNumber < endContinentNumber; xContinentNumber++)
                 {
-                    UInt64 kontinent = (UInt64)(yKontinentNumber * 10 + xKontinentNumber);
-                    var kontinentTopTribes = Tribes.Tribes.Instance.GetTopKTribes(kontinent);
-                    var kontinentTotalPoints = Villages.Villages.Instance.GetKontinentTotalPoints(kontinent);
-                    if (kontinentTopTribes.Count <= 0)
+                    UInt64 continent = (UInt64)(yContinentNumber * 10 + xContinentNumber);
+                    var continentTopTribes = Tribes.Tribes.Instance.GetTopKTribes(continent);
+                    var continentTotalPoints = Villages.Villages.Instance.GetContinentTotalPoints(continent);
+                    if (continentTopTribes.Count <= 0)
                     {
                         continue;
                     }
 
-                    var HalfOffscreenKontinents = (10.0f - worldLength) / 2.0f;
-                    var firstTribePercentage = (float)kontinentTopTribes[1].kontinentTotalPoints[kontinent] * 100.0f / (float)kontinentTotalPoints;
+                    var HalfOffscreenContinents = (10.0f - worldLength) / 2.0f;
+                    var firstTribePercentage = (float)continentTopTribes[1].continentTotalPoints[continent] * 100.0f / (float)continentTotalPoints;
                     var firstTribeTextPoint = new PointF(
-                            ((xKontinentNumber - HalfOffscreenKontinents + 0.5f) * kLength),
-                            ((yKontinentNumber - HalfOffscreenKontinents + 0.125f) * kLength + 30)
+                            ((xContinentNumber - HalfOffscreenContinents + 0.5f) * kLength),
+                            ((yContinentNumber - HalfOffscreenContinents + 0.125f) * kLength + 30)
                         );
                     Common.DrawImageTextWithOutline(
                         img,
-                        $"{kontinentTopTribes[1].tag}\n{firstTribePercentage.ToString("0.00")}%",
+                        $"{continentTopTribes[1].tag}\n{firstTribePercentage.ToString("0.00")}%",
                         firstFont,
                         firstTribeTextPoint,
                         HorizontalAlignment.Center,
@@ -296,7 +296,7 @@ namespace TWAUMM.Draw
                     );
                     Common.DrawImageTextWithOutline(
                         img,
-                        $"{kontinentTopTribes[1].tag}\n{firstTribePercentage.ToString("0.00")}%",
+                        $"{continentTopTribes[1].tag}\n{firstTribePercentage.ToString("0.00")}%",
                         firstFont,
                         firstTribeTextPoint,
                         HorizontalAlignment.Center,
@@ -305,19 +305,19 @@ namespace TWAUMM.Draw
                         Common.whiteColor
                     );
 
-                    // there may not be a second tribe in the kontinent, verify first
-                    if (!kontinentTopTribes.ContainsKey(2))
+                    // there may not be a second tribe in the continent, verify first
+                    if (!continentTopTribes.ContainsKey(2))
                     {
                         continue;
                     }
-                    var secondTribePercentage = (float)kontinentTopTribes[2].kontinentTotalPoints[kontinent] * 100.0f / (float)kontinentTotalPoints;
+                    var secondTribePercentage = (float)continentTopTribes[2].continentTotalPoints[continent] * 100.0f / (float)continentTotalPoints;
                     var secondTribeTextPoint = new PointF(
-                            ((xKontinentNumber - HalfOffscreenKontinents + 0.5f) * kLength),
-                            ((yKontinentNumber - HalfOffscreenKontinents + 0.125f) * kLength + (50 * zoom) + 30)
+                            ((xContinentNumber - HalfOffscreenContinents + 0.5f) * kLength),
+                            ((yContinentNumber - HalfOffscreenContinents + 0.125f) * kLength + (50 * zoom) + 30)
                         );
                     Common.DrawImageTextWithOutline(
                         img,
-                        $"{kontinentTopTribes[2].tag}\n{secondTribePercentage.ToString("0.00")}%",
+                        $"{continentTopTribes[2].tag}\n{secondTribePercentage.ToString("0.00")}%",
                         secondFont,
                         secondTribeTextPoint,
                         HorizontalAlignment.Center,
@@ -328,7 +328,7 @@ namespace TWAUMM.Draw
                     );
                     Common.DrawImageTextWithOutline(
                         img,
-                        $"{kontinentTopTribes[2].tag}\n{secondTribePercentage.ToString("0.00")}%",
+                        $"{continentTopTribes[2].tag}\n{secondTribePercentage.ToString("0.00")}%",
                         secondFont,
                         secondTribeTextPoint,
                         HorizontalAlignment.Center,
@@ -339,7 +339,7 @@ namespace TWAUMM.Draw
                 }
             }
 
-            Common.DrawNoSidebarImageHeader(img, world, "Kontinent Dominance Tribes Map");
+            Common.DrawNoSidebarImageHeader(img, world, "Continent Dominance Tribes Map");
             string outputFile = configInfo?.outputDir + "/" + world + "/topDominanceTribes.png";
             img.SaveAsPng(outputFile);
             img.Dispose();

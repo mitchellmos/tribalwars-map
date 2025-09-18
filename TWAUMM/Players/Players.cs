@@ -27,12 +27,12 @@ namespace TWAUMM.Players
         public List<Village> conquers { get; set; } = new List<Village>();
         public UInt64 lossPoints { get; set; }
         public List<Village> losses { get; set; } = new List<Village>();
-        public UInt64[] kontinentTotalPoints { get; set; } = new UInt64[100];
+        public UInt64[] continentTotalPoints { get; set; } = new UInt64[100];
 
         public void AddVillage(Village village)
         {
             villages.Add(village);
-            kontinentTotalPoints[Kontinent.KontinentFromVillage(village)] += village.points;
+            continentTotalPoints[Continent.ContinentFromVillage(village)] += village.points;
             if (tribe != null)
             {
                 tribe.AddVillage(village);
@@ -97,9 +97,9 @@ namespace TWAUMM.Players
                 .ToDictionary(kvp => (UInt64)kvp.index + 1, kvp => kvp.Value);
         }
 
-        public Dictionary<Id, Player> GetTopKPlayers(UInt64 kontinent)
+        public Dictionary<Id, Player> GetTopKPlayers(UInt64 continent)
         {
-            return (from entry in _players where entry.Value.kontinentTotalPoints[kontinent] > 0 orderby entry.Value.kontinentTotalPoints[kontinent] descending select entry)
+            return (from entry in _players where entry.Value.continentTotalPoints[continent] > 0 orderby entry.Value.continentTotalPoints[continent] descending select entry)
                 .Take(2)
                 .Select((element, index) => new {index, element.Value, element.Key})
                 .ToDictionary(kvp => (UInt64)kvp.index + 1, kvp => kvp.Value);

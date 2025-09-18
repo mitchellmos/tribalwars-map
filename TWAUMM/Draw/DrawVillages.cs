@@ -34,7 +34,7 @@ namespace TWAUMM.Draw
             Common.DrawPlayerVillages(img, villages, zoom, 1, outlineColor);
             Common.DrawPlayerVillages(img, villages, zoom, 0, Common.greyColor);
 
-            Common.DrawKontinentDetails(img, worldLength, kLength, partialK);
+            Common.DrawContinentDetails(img, worldLength, kLength, partialK);
             Common.DrawNoSidebarImageHeader(img, world, "Barbarian Villages");
 
             string outputFile = configInfo?.outputDir + "/" + world + "/barbarians.png";

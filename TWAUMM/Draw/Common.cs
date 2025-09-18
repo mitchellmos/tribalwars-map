@@ -112,31 +112,31 @@ namespace TWAUMM.Draw
 
         public static void DrawImageTopInformation<T>(Image img, string name, T obj, Func<T, string> topTextFunc, Func<T, string> bottomTextFunc, UInt64 index, Rgba32 color)
         {
-            var font = Fonts.Instance.GetFont("Arial Unicode MS", 10.0f);
+            var font = Fonts.Instance.GetFont("Arial Unicode MS", 12.0f);
 
             var colorBorderRect = new Rectangle(
                 1014,
-                (int)(54 + (index * 60)),
+                (int)(54 + (index * 66)),
                 62,
-                32
+                36
             );
 
             var colorRect = new Rectangle(
                 1015,
-                (int)(55 + (index * 60)),
+                (int)(55 + (index * 66)),
                 60,
-                30
+                34
             );
 
             img.Mutate(x => x.Fill(charcoalColor, colorBorderRect));
             img.Mutate(x => x.Fill(color, colorRect));
 
-            DrawImageText(img, name, font, new PointF(1090, 47 + (index * 60)), HorizontalAlignment.Left, blackColor);
-            DrawImageText(img, topTextFunc(obj), font, new PointF(1090, 47 + 15 + (index * 60)), HorizontalAlignment.Left, blackColor);
-            DrawImageText(img, bottomTextFunc(obj), font, new PointF(1090, 47 + 30 + (index * 60)), HorizontalAlignment.Left, blackColor);
+            DrawImageText(img, name, font, new PointF(1090, 47 + (index * 66)), HorizontalAlignment.Left, blackColor);
+            DrawImageText(img, topTextFunc(obj), font, new PointF(1090, 47 + 18 + (index * 66)), HorizontalAlignment.Left, blackColor);
+            DrawImageText(img, bottomTextFunc(obj), font, new PointF(1090, 47 + 36 + (index * 66)), HorizontalAlignment.Left, blackColor);
         }
 
-        public static void DrawKontinentDetails(Image img, float worldLength, UInt64 kLength, float partialK)
+        public static void DrawContinentDetails(Image img, float worldLength, UInt64 kLength, float partialK)
         {
             var font = Fonts.Instance.GetFont("Arial Unicode MS", 10.0f);
 
@@ -162,17 +162,17 @@ namespace TWAUMM.Draw
                 );
             }
 
-            var startKontinentNumber = (byte)Math.Max((Math.Ceiling((10.0f - worldLength) / 2.0f) - 1.0f), 0);
-            var endKontinentNumber = (byte)(10 - Math.Ceiling((10.0f - worldLength) / 2.0f));
-            var HalfWholeOffscreenKontinents = (byte)Math.Floor((10.0f - worldLength) / 2.0f);
+            var startContinentNumber = (byte)Math.Max((Math.Ceiling((10.0f - worldLength) / 2.0f) - 1.0f), 0);
+            var endContinentNumber = (byte)(10 - Math.Ceiling((10.0f - worldLength) / 2.0f));
+            var HalfWholeOffscreenContinents = (byte)Math.Floor((10.0f - worldLength) / 2.0f);
 
-            for (byte yKontinentNumber = startKontinentNumber; yKontinentNumber < endKontinentNumber; yKontinentNumber++)
+            for (byte yContinentNumber = startContinentNumber; yContinentNumber < endContinentNumber; yContinentNumber++)
             {
-                for (byte xKontinentNumber = startKontinentNumber; xKontinentNumber < endKontinentNumber; xKontinentNumber++)
+                for (byte xContinentNumber = startContinentNumber; xContinentNumber < endContinentNumber; xContinentNumber++)
                 {
-                    string kNumber = yKontinentNumber.ToString() + xKontinentNumber.ToString();
-                    UInt64 xPos = 87 + ((UInt64)(xKontinentNumber - HalfWholeOffscreenKontinents) * kLength);
-                    UInt64 yPos = 115 + ((UInt64)(yKontinentNumber - HalfWholeOffscreenKontinents) * kLength);
+                    string kNumber = yContinentNumber.ToString() + xContinentNumber.ToString();
+                    UInt64 xPos = 87 + ((UInt64)(xContinentNumber - HalfWholeOffscreenContinents) * kLength);
+                    UInt64 yPos = 115 + ((UInt64)(yContinentNumber - HalfWholeOffscreenContinents) * kLength);
                     DrawImageText(img, kNumber, font, new PointF(xPos, yPos), HorizontalAlignment.Left, alphaBlackColor);
                 }
             }

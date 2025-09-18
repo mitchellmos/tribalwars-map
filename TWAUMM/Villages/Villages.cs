@@ -18,7 +18,7 @@ namespace TWAUMM.Villages
         private SortedDictionary<Id, Village> _villages = new SortedDictionary<Id, Village>();
         private static readonly Villages _singleton = new Villages();
         private float _zoom = 1.0f;
-        private UInt64[] kontinentTotalPoints { get; set; } = new UInt64[100];
+        private UInt64[] continentTotalPoints { get; set; } = new UInt64[100];
 
         private Villages() { }
 
@@ -35,7 +35,7 @@ namespace TWAUMM.Villages
 
         public float GetZoom() { return _zoom; }
 
-        public UInt64 GetKontinentTotalPoints(UInt64 kontinent) { return kontinentTotalPoints[kontinent]; }
+        public UInt64 GetContinentTotalPoints(UInt64 continent) { return continentTotalPoints[continent]; }
 
         public void ClearVillageData()
         {
@@ -44,7 +44,7 @@ namespace TWAUMM.Villages
 
         public void ReadVillageData(string baseUrl)
         {
-            kontinentTotalPoints = new UInt64[100];
+            continentTotalPoints = new UInt64[100];
             ClearVillageData();
             ReadVillageBaseData(baseUrl);
         }
@@ -85,7 +85,7 @@ namespace TWAUMM.Villages
                             _villages[villageId].player = players[playerId];
                             players[playerId].AddVillage(_villages[villageId]);
                             // we ignore all barbarian villages for this
-                            kontinentTotalPoints[Kontinent.KontinentFromVillage(_villages[villageId])] += _villages[villageId].points;
+                            continentTotalPoints[Continent.ContinentFromVillage(_villages[villageId])] += _villages[villageId].points;
                         } catch(Exception ex)
                         {
                             Console.WriteLine(ex.Message);
