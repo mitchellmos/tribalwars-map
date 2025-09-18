@@ -110,6 +110,18 @@ namespace TWAUMM.Draw
             );
         }
 
+        public static void DrawTopODSPlayers(string world)
+        {
+            DrawTopPlayersMap(
+                world,
+                Players.Players.Instance.GetTopODSPlayers(),
+                "Top ODS Players Map",
+                "topODSPlayers",
+                (Player player) => player.ods.ToString("N0") + " ODS",
+                (Player player) => player.villages.Count.ToString("N0") + " villages"
+            );
+        }
+
         public static void DrawTopConqPlayers(string world, uint duration)
         {
             Image img = new Image<Rgba32>(1250, 1030);

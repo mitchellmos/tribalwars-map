@@ -19,6 +19,8 @@ namespace TWAUMM.Players
         public UInt64 odaRank { get; set; }
         public UInt64 odd { get; set; }
         public UInt64 oddRank { get; set; }
+        public UInt64 ods { get; set; }
+        public UInt64 odsRank { get; set; }
         public Tribe? tribe { get; set; }
         public List<Village> villages { get; set; } = new List<Village>();
         public UInt64 conquerPoints { get; set; }
@@ -73,6 +75,12 @@ namespace TWAUMM.Players
                 .ToDictionary(kvp => kvp.Value.oddRank, kvp => kvp.Value);
         }
 
+        public Dictionary<Id, Player> GetTopODSPlayers()
+        {
+            return _players.Where(player => player.Value.odsRank <= 15 && player.Value.odsRank > 0)
+                .ToDictionary(kvp => kvp.Value.odsRank, kvp => kvp.Value);
+        }
+
         public Dictionary<Id, Player> GetTopConqerPlayers()
         {
             return (from entry in _players where entry.Value.conquerPoints > 0 orderby entry.Value.conquerPoints descending select entry)
@@ -109,6 +117,7 @@ namespace TWAUMM.Players
             ReadPlayerODData(baseUrl);
             ReadPlayerODAData(baseUrl);
             ReadPlayerODDData(baseUrl);
+            ReadPlayerODSData(baseUrl);
         }
 
         /// <summary>
@@ -235,6 +244,34 @@ namespace TWAUMM.Players
                     {
                         _players[playerId].oddRank = UInt64.Parse(lineValues[0]);
                         _players[playerId].odd     = UInt64.Parse(lineValues[2]);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Reads in the ODS player data
+        /// </summary>
+        /// <param name="baseUrl"></param>
+        private void ReadPlayerODSData(string baseUrl)
+        {
+            var task = Downloader.DownloadFile(baseUrl + "/map/kill_sup.txt.gz", "kill_sup.txt.gz");
+            task.Wait();
+
+            using (var stream = File.OpenRead("kill_sup.txt.gz"))
+            using (var gzipStream = new GZipStream(stream, CompressionMode.Decompress))
+            using (var reader = new StreamReader(gzipStream))
+            {
+                // $rank, $id, $score
+                for (string? line = reader.ReadLine(); line != null && line.Length > 0; line = reader.ReadLine())
+                {
+                    var lineValues = line.Split(',');
+
+                    var playerId = Id.Parse(lineValues[1]);
+                    if (_players.ContainsKey(playerId))
+                    {
+                        _players[playerId].odsRank = UInt64.Parse(lineValues[0]);
+                        _players[playerId].ods     = UInt64.Parse(lineValues[2]);
                     }
                 }
             }

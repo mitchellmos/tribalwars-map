@@ -8,6 +8,7 @@
             DrawPlayers.DrawTopODPlayers(world);
             DrawPlayers.DrawTopODAPlayers(world);
             DrawPlayers.DrawTopODDPlayers(world);
+            DrawPlayers.DrawTopODSPlayers(world);
             DrawPlayers.DrawTopConqPlayers(world, duration);
             DrawPlayers.DrawTopKontinentPlayers(world);
 
