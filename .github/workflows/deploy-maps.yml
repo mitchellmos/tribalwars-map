@@ -1,0 +1,87 @@
+name: Deploy Maps to Website
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+  schedule:
+    - cron: "10 3 * * *" # daily 03:10 UTC (~05:10 Amsterdam summer)
+
+concurrency:
+  group: deploy-maps
+  cancel-in-progress: false
+
+env:
+  # 🔧 EDIT THESE to match your setup
+  DOTNET_VERSION: "7.0.x"                        # or 8.0.x if you upgraded
+  GENERATOR_CSProj: "twaumm/TWAUMM.csproj"       # path to your csproj
+  GENERATOR_OUTPUT: "twaumm/maps"                # folder where PNGs end up
+  TARGET_REPO: "mitchellmos/maps-website"        # website repo (owner/name)
+  TARGET_BRANCH: "main"                          # branch to push to
+  TARGET_PATH_IN_WEBSITE: "maps"                 # destination folder in website repo
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read   # read access to current (generator) repo
+
+    steps:
+      - name: Checkout generator repo
+        uses: actions/checkout@v4
+        with:
+          path: generator
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore & Build
+        working-directory: generator
+        run: |
+          dotnet restore "${GENERATOR_CSProj}"
+          dotnet build "${GENERATOR_CSProj}" -c Release --no-restore
+
+      - name: Run generator (produces PNGs)
+        working-directory: generator
+        run: |
+          dotnet run --project "${GENERATOR_CSProj}" -c Release
+          test -d "${GENERATOR_OUTPUT}"
+          echo "PNG count: $(find "${GENERATOR_OUTPUT}" -type f -name '*.png' | wc -l)"
+
+      - name: Checkout website repo
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.TARGET_REPO }}
+          ref: ${{ env.TARGET_BRANCH }}
+          token: ${{ secrets.TARGET_REPO_PAT }}  # <-- PAT secret in generator repo
+          path: website
+
+      - name: Sync PNGs (only *.png, remove deleted)
+        run: |
+          mkdir -p "website/${TARGET_PATH_IN_WEBSITE}"
+          rsync -av --delete \
+            --include="*/" --include="*.png" --exclude="*" \
+            "generator/${GENERATOR_OUTPUT}/" "website/${TARGET_PATH_IN_WEBSITE}/"
+
+      - name: Commit & push if changes
+        working-directory: website
+        env:
+          GIT_AUTHOR_NAME:  ${{ secrets.COMMIT_NAME || 'Maps Bot' }}
+          GIT_AUTHOR_EMAIL: ${{ secrets.COMMIT_EMAIL || 'actions@users.noreply.github.com' }}
+          GIT_COMMITTER_NAME:  ${{ secrets.COMMIT_NAME || 'Maps Bot' }}
+          GIT_COMMITTER_EMAIL: ${{ secrets.COMMIT_EMAIL || 'actions@users.noreply.github.com' }}
+        run: |
+          git config user.name  "${GIT_AUTHOR_NAME}"
+          git config user.email "${GIT_AUTHOR_EMAIL}"
+
+          git add "${TARGET_PATH_IN_WEBSITE}"/*.png "${TARGET_PATH_IN_WEBSITE}"/**/*.png || true
+
+          if git diff --cached --quiet; then
+            echo "No PNG changes to commit."
+            exit 0
+          fi
+
+          git commit -m "chore(maps): update PNGs ($(date -u +'%Y-%m-%d %H:%M:%SZ'))"
+          git push origin "${{ env.TARGET_BRANCH }}"
