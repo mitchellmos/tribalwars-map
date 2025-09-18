@@ -1,5 +1,5 @@
 {
-  "outputDir": "/Users/mitchellmos/Projects/TWAUMM/maps",
+  "outputDir": "maps",
   "worlds": [
     {
       "world": "en146.tribalwars.net",
