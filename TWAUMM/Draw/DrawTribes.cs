@@ -33,9 +33,10 @@ namespace TWAUMM.Draw
             {
                 var configColor = configInfo?.colors[(Int32)tribe.Key - 1];
                 Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2], alpha);
+                var outlineColor = zoom < 2.0f ? color : borderColor;
                 foreach (var player in tribe.Value.players)
                 {
-                    Common.DrawPlayerVillages(img, player.villages, zoom, 1, borderColor);
+                    Common.DrawPlayerVillages(img, player.villages, zoom, 1, outlineColor);
                 }
                 foreach (var player in tribe.Value.players)
                 {
