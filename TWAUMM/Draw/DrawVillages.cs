@@ -30,7 +30,8 @@ namespace TWAUMM.Draw
 
             var villages = Villages.Villages.Instance.GetBarbarianVillages();
 
-            Common.DrawPlayerVillages(img, villages, zoom, 1, Common.charcoalColor);
+            var outlineColor = zoom < 2.0f ? Common.greyColor : Common.charcoalColor;
+            Common.DrawPlayerVillages(img, villages, zoom, 1, outlineColor);
             Common.DrawPlayerVillages(img, villages, zoom, 0, Common.greyColor);
 
             Common.DrawKontinentDetails(img, worldLength, kLength, partialK);

@@ -33,7 +33,8 @@ namespace TWAUMM.Draw
             {
                 var configColor = configInfo?.colors[(Int32)player.Key - 1];
                 Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2], alpha);
-                Common.DrawPlayerVillages(img, player.Value.villages, zoom, 1, borderColor);
+                var outlineColor = zoom < 2.0f ? color : borderColor;
+                Common.DrawPlayerVillages(img, player.Value.villages, zoom, 1, outlineColor);
                 Common.DrawPlayerVillages(img, player.Value.villages, zoom, 0, color);
                 if (sidebarTopTextFunc != null && sidebarBottomTextFunc != null)
                 {
@@ -221,8 +222,9 @@ namespace TWAUMM.Draw
                     {
                         var configColor = configInfo?.colors[colorIndex];
                         Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2]);
+                        var outlineColor = zoom < 2.0f ? color : Common.charcoalColor;
 
-                        Common.DrawPlayerVillages(img, kontinentTopPlayers[1].villages, zoom, 1, Common.charcoalColor);
+                        Common.DrawPlayerVillages(img, kontinentTopPlayers[1].villages, zoom, 1, outlineColor);
                         Common.DrawPlayerVillages(img, kontinentTopPlayers[1].villages, zoom, 0, color);
 
                         colorIndex++;

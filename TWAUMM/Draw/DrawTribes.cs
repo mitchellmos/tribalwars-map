@@ -242,10 +242,11 @@ namespace TWAUMM.Draw
                     {
                         var configColor = configInfo?.colors[colorIndex];
                         Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2]);
+                        var outlineColor = zoom < 2.0f ? color : Common.charcoalColor;
 
                         foreach (var player in kontinentTopTribes[1].players)
                         {
-                            Common.DrawPlayerVillages(img, player.villages, zoom, 1, Common.charcoalColor);
+                            Common.DrawPlayerVillages(img, player.villages, zoom, 1, outlineColor);
                         }
                         foreach (var player in kontinentTopTribes[1].players)
                         {

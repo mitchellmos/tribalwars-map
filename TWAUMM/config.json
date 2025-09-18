@@ -2,7 +2,11 @@
   "outputDir": "/Users/mitchellmos/Projects/TWAUMM/maps",
   "worlds": [
     {
-      "world": "en144.tribalwars.net",
+      "world": "en146.tribalwars.net",
+      "duration": 1
+    },
+    {
+      "world": "en147.tribalwars.net",
       "duration": 1
     },
     {
