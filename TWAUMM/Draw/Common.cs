@@ -90,7 +90,7 @@ namespace TWAUMM.Draw
         {
             var font = Fonts.Instance.GetFont("Arial Unicode MS", 14.0f);
 
-            var dateTime = DateTime.UtcNow.ToString("dddd, dd MMMM yyyy HH:mm", CultureInfo.InvariantCulture);
+            var dateTime = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTime.UtcNow, "GMT Standard Time").ToString("dddd, dd MMMM yyyy HH:mm", CultureInfo.InvariantCulture);
 
             DrawImageText(img, world, font, new PointF(15, 5), HorizontalAlignment.Left, whiteColor);
             DrawImageText(img, mapname, font, new PointF(200, 5), HorizontalAlignment.Left, whiteColor);
@@ -102,7 +102,7 @@ namespace TWAUMM.Draw
         {
             var font = Fonts.Instance.GetFont("Arial Unicode MS", 14.0f);
 
-            var dateTime = DateTime.UtcNow.ToString("dddd, dd MMMM yyyy HH:mm", CultureInfo.InvariantCulture);
+            var dateTime = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTime.UtcNow, "GMT Standard Time").ToString("dddd, dd MMMM yyyy HH:mm", CultureInfo.InvariantCulture);
 
             DrawImageText(img, world, font, new PointF(15, 5), HorizontalAlignment.Left, whiteColor);
             DrawImageText(img, mapname, font, new PointF(200, 5), HorizontalAlignment.Left, whiteColor);

@@ -1,5 +1,5 @@
 {
-  "outputDir": "maps",
+  "outputDir": "./maps",
   "worlds": [
     {
       "world": "en146.tribalwars.net",
