@@ -11,7 +11,7 @@ namespace TWAUMM.Draw
 {
     public class Common
     {
-        public static Rgba32 backgroundColor = new Rgba32(0, 120, 0);
+        public static Rgba32 backgroundColor = new Rgba32(40, 100, 40);
         public static Rgba32 whiteColor = new Rgba32(255, 255, 255);
         public static Rgba32 blackColor = new Rgba32(0, 0, 0);
         public static Rgba32 charcoalColor = new Rgba32(51, 51, 51);
