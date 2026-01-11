@@ -99,11 +99,22 @@ namespace TWAUMM.Villages
                 }
             }
 
-            _zoom = (float)Math.Round(500f / (530 - lowestXCoordVillage), 1, MidpointRounding.AwayFromZero);
-            
-            if (_zoom < 1.0f)
+            float denominator = 530f - (float)lowestXCoordVillage;
+            if (denominator <= 0f || float.IsNaN(denominator) || float.IsInfinity(denominator))
             {
+                Console.WriteLine($"[Villages] WARNING: Invalid denominator ({denominator}) for lowestXCoordVillage={lowestXCoordVillage}, defaulting zoom to 1.0");
                 _zoom = 1.0f;
+            }
+            else
+            {
+                _zoom = (float)Math.Round(500f / denominator, 1, MidpointRounding.AwayFromZero);
+                
+                // Validate zoom is a valid positive number
+                if (_zoom < 1.0f || float.IsNaN(_zoom) || float.IsInfinity(_zoom))
+                {
+                    Console.WriteLine($"[Villages] WARNING: Invalid zoom calculated ({_zoom}) for denominator={denominator}, defaulting to 1.0");
+                    _zoom = 1.0f;
+                }
             }
         }
     }

@@ -19,6 +19,9 @@ namespace TWAUMM.Utility
 
             try
             {
+                // Add a small delay to avoid rate limiting
+                await Task.Delay(100);
+                
                 using var resp = await _http.GetAsync(uri, HttpCompletionOption.ResponseHeadersRead);
                 Console.WriteLine($"[Downloader] Status {(int)resp.StatusCode} {resp.ReasonPhrase} for {uri}");
 

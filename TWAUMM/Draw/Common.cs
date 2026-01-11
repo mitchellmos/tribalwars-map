@@ -54,34 +54,47 @@ namespace TWAUMM.Draw
         {
             img.Mutate(x =>
                 x.DrawText(
-                    new TextOptions(font)
-                    {
-                        Origin = origin,
-                        TabWidth = 4,
-                        HorizontalAlignment = alignment
-                    },
                     text,
-                    Brushes.Solid(color),
-                    Pens.Solid(color, 1.0f)
+                    font,
+                    color,
+                    origin
                 )
             );
         }
 
         public static void DrawImageTextWithOutline(Image img, string text, Font font, PointF origin, HorizontalAlignment hAlignment, TextAlignment textAlignment, Rgba32 color, Rgba32 outline, float outlineThickness = 1.0f)
         {
+            // Draw outline first (draw multiple times with slight offsets to create outline effect)
+            var offsets = new[] { 
+                new PointF(-outlineThickness, -outlineThickness), 
+                new PointF(-outlineThickness, 0), 
+                new PointF(-outlineThickness, outlineThickness),
+                new PointF(0, -outlineThickness), 
+                new PointF(0, outlineThickness),
+                new PointF(outlineThickness, -outlineThickness), 
+                new PointF(outlineThickness, 0), 
+                new PointF(outlineThickness, outlineThickness)
+            };
+            
+            foreach (var offset in offsets)
+            {
+                img.Mutate(x =>
+                    x.DrawText(
+                        text,
+                        font,
+                        outline,
+                        new PointF(origin.X + offset.X, origin.Y + offset.Y)
+                    )
+                );
+            }
+            
+            // Draw main text on top
             img.Mutate(x =>
                 x.DrawText(
-                    new TextOptions(font)
-                    {
-                        Origin = origin,
-                        TabWidth = 4,
-                        HorizontalAlignment = hAlignment,
-                        VerticalAlignment = VerticalAlignment.Top,
-                        TextAlignment = textAlignment
-                    },
                     text,
-                    Brushes.Solid(color),
-                    Pens.Solid(outline, outlineThickness)
+                    font,
+                    color,
+                    origin
                 )
             );
         }
@@ -138,25 +151,51 @@ namespace TWAUMM.Draw
 
         public static void DrawContinentDetails(Image img, float worldLength, UInt64 kLength, float partialK)
         {
+            // Validate inputs to prevent NaN/Infinity issues
+            if (float.IsNaN(worldLength) || float.IsInfinity(worldLength) || worldLength <= 0f)
+            {
+                return; // Skip drawing if invalid
+            }
+            if (float.IsNaN(partialK) || float.IsInfinity(partialK))
+            {
+                partialK = 0f; // Default to 0 if invalid
+            }
+            if (kLength == 0)
+            {
+                return; // Skip drawing if invalid
+            }
+
             var font = Fonts.Instance.GetFont("Arial Unicode MS", 10.0f);
 
             for (UInt64 index = 0; (float)index < (float)kLength * worldLength; index += kLength)
             {
+                float xCoord = (float)kLength * partialK + (float)index;
+                float yCoord = (float)kLength * partialK + (float)index + 30f;
+                
+                // Validate coordinates before drawing
+                if (float.IsNaN(xCoord) || float.IsInfinity(xCoord) || 
+                    float.IsNaN(yCoord) || float.IsInfinity(yCoord))
+                {
+                    continue; // Skip invalid coordinates
+                }
+
+                // Draw vertical line (using DrawPolygon with 2 points to draw a line)
                 img.Mutate(x =>
-                    x.DrawLines(
-                        new Pen(alphaBlackColor, 1),
-                        new PointF[2]{
-                            new PointF(x: ((int)((float)kLength * partialK) + (int)index), y: 30),
-                            new PointF(x: ((int)((float)kLength * partialK) + (int)index), y: 1030)
+                    x.DrawPolygon(
+                        Pens.Solid(alphaBlackColor, 1),
+                        new PointF[] {
+                            new PointF(x: (int)xCoord, y: 30),
+                            new PointF(x: (int)xCoord, y: 1030)
                         }
                     )
                 );
+                // Draw horizontal line (using DrawPolygon with 2 points to draw a line)
                 img.Mutate(x =>
-                    x.DrawLines(
-                        new Pen(alphaBlackColor, 1),
-                        new PointF[2] {
-                            new PointF(x: 0, y: ((int)((float)kLength * partialK) + (int)index + 30)),
-                            new PointF(x: 1000, y: ((int)((float)kLength * partialK) + (int)index + 30))
+                    x.DrawPolygon(
+                        Pens.Solid(alphaBlackColor, 1),
+                        new PointF[] {
+                            new PointF(x: 0, y: (int)yCoord),
+                            new PointF(x: 1000, y: (int)yCoord)
                         }
                     )
                 );
@@ -171,9 +210,17 @@ namespace TWAUMM.Draw
                 for (byte xContinentNumber = startContinentNumber; xContinentNumber < endContinentNumber; xContinentNumber++)
                 {
                     string kNumber = yContinentNumber.ToString() + xContinentNumber.ToString();
-                    UInt64 xPos = 87 + ((UInt64)(xContinentNumber - HalfWholeOffscreenContinents) * kLength);
-                    UInt64 yPos = 115 + ((UInt64)(yContinentNumber - HalfWholeOffscreenContinents) * kLength);
-                    DrawImageText(img, kNumber, font, new PointF(xPos, yPos), HorizontalAlignment.Left, alphaBlackColor);
+                    float xPosFloat = 87f + ((float)(xContinentNumber - HalfWholeOffscreenContinents) * (float)kLength);
+                    float yPosFloat = 115f + ((float)(yContinentNumber - HalfWholeOffscreenContinents) * (float)kLength);
+                    
+                    // Validate positions before drawing text
+                    if (float.IsNaN(xPosFloat) || float.IsInfinity(xPosFloat) || 
+                        float.IsNaN(yPosFloat) || float.IsInfinity(yPosFloat))
+                    {
+                        continue; // Skip invalid positions
+                    }
+                    
+                    DrawImageText(img, kNumber, font, new PointF(xPosFloat, yPosFloat), HorizontalAlignment.Left, alphaBlackColor);
                 }
             }
         }
