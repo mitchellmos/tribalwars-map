@@ -1,4 +1,4 @@
-﻿using System.IO.Compression;
+using System.IO.Compression;
 using TWAUMM.Players;
 using TWAUMM.Utility;
 
@@ -40,6 +40,7 @@ namespace TWAUMM.Villages
         public void ClearVillageData()
         {
             _villages.Clear();
+            _zoom = 1.0f;
         }
 
         public void ReadVillageData(string baseUrl)
@@ -59,7 +60,6 @@ namespace TWAUMM.Villages
             task.Wait();
 
             var players = Players.Players.Instance.GetPlayers();
-            UInt64 lowestXCoordVillage = 500;
 
             using (var stream = File.OpenRead("village.txt.gz"))
             using (var gzipStream = new GZipStream(stream, CompressionMode.Decompress))
@@ -92,30 +92,102 @@ namespace TWAUMM.Villages
                         }
                     }
 
-                    if (_villages[villageId].coords.Item1 < lowestXCoordVillage)
-                    {
-                        lowestXCoordVillage = _villages[villageId].coords.Item1;
-                    }
                 }
             }
 
-            float denominator = 530f - (float)lowestXCoordVillage;
-            if (denominator <= 0f || float.IsNaN(denominator) || float.IsInfinity(denominator))
+            _zoom = ComputeZoomFromVillageExtents();
+        }
+
+        /// <summary>
+        /// World coordinates are 0–1000; the map transform is img = 500 + (world - 500) * zoom (see Common.DrawVillage).
+        /// Zoom is chosen so the padded bounding box of player villages (or all villages if none are owned) fits inside the map area.
+        /// </summary>
+        private float ComputeZoomFromVillageExtents()
+        {
+            const float mapLow = 10f;
+            const float mapHigh = 990f;
+            const float worldMin = 0f;
+            const float worldMax = 1000f;
+            const float minSpan = 40f;
+            const float padFraction = 0.06f;
+            const float padMin = 8f;
+            const float zoomMax = 80f;
+            const float zoomMin = 0.25f;
+
+            IEnumerable<Village> source = _villages.Values.Where(v => v.player != null);
+            if (!source.Any())
             {
-                Console.WriteLine($"[Villages] WARNING: Invalid denominator ({denominator}) for lowestXCoordVillage={lowestXCoordVillage}, defaulting zoom to 1.0");
-                _zoom = 1.0f;
+                source = _villages.Values;
             }
-            else
+
+            if (!source.Any())
             {
-                _zoom = (float)Math.Round(500f / denominator, 1, MidpointRounding.AwayFromZero);
-                
-                // Validate zoom is a valid positive number
-                if (_zoom < 1.0f || float.IsNaN(_zoom) || float.IsInfinity(_zoom))
+                return 1.0f;
+            }
+
+            float minX = float.MaxValue, maxX = float.MinValue, minY = float.MaxValue, maxY = float.MinValue;
+            foreach (var v in source)
+            {
+                float x = v.coords.Item1;
+                float y = v.coords.Item2;
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+            }
+
+            float spanX = Math.Max(maxX - minX, minSpan);
+            float spanY = Math.Max(maxY - minY, minSpan);
+            float padX = Math.Max(spanX * padFraction, padMin);
+            float padY = Math.Max(spanY * padFraction, padMin);
+
+            float pMinX = Math.Clamp(minX - padX, worldMin, worldMax);
+            float pMaxX = Math.Clamp(maxX + padX, worldMin, worldMax);
+            float pMinY = Math.Clamp(minY - padY, worldMin, worldMax);
+            float pMaxY = Math.Clamp(maxY + padY, worldMin, worldMax);
+
+            if (pMinX >= pMaxX) pMaxX = Math.Min(pMinX + minSpan, worldMax);
+            if (pMinY >= pMaxY) pMaxY = Math.Min(pMinY + minSpan, worldMax);
+
+            float zCapX = MaxZoomToFitAxis(pMinX, pMaxX, mapLow, mapHigh);
+            float zCapY = MaxZoomToFitAxis(pMinY, pMaxY, mapLow, mapHigh);
+            float z = Math.Min(zCapX, zCapY);
+
+            if (float.IsNaN(z) || float.IsInfinity(z) || z <= 0f)
+            {
+                Console.WriteLine($"[Villages] WARNING: Invalid bbox zoom (z={z}), defaulting to 1.0");
+                return 1.0f;
+            }
+
+            z = Math.Clamp(z, zoomMin, zoomMax);
+            return (float)Math.Round(z, 1, MidpointRounding.AwayFromZero);
+        }
+
+        /// <summary>
+        /// Maximum zoom such that world extents [minW, maxW] map into [mapLow, mapHigh] with transform img = 500 + (w - 500) * zoom.
+        /// </summary>
+        private static float MaxZoomToFitAxis(float minW, float maxW, float mapLow, float mapHigh)
+        {
+            float zMax = float.MaxValue;
+            if (minW < 500f)
+            {
+                float denom = 500f - minW;
+                if (denom > 1e-3f)
                 {
-                    Console.WriteLine($"[Villages] WARNING: Invalid zoom calculated ({_zoom}) for denominator={denominator}, defaulting to 1.0");
-                    _zoom = 1.0f;
+                    float cap = (500f - mapLow) / denom;
+                    if (cap > 0f) zMax = Math.Min(zMax, cap);
                 }
             }
+            if (maxW > 500f)
+            {
+                float denom = maxW - 500f;
+                if (denom > 1e-3f)
+                {
+                    float cap = (mapHigh - 500f) / denom;
+                    if (cap > 0f) zMax = Math.Min(zMax, cap);
+                }
+            }
+            return zMax;
         }
     }
 }

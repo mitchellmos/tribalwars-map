@@ -7,7 +7,9 @@ namespace TWAUMM.Utility
         // Reuse one HttpClient
         private static readonly HttpClient _http = new HttpClient(new HttpClientHandler
         {
-            AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate
+            AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
+            // Avoid CookieContainer static init (calls GetDomainName) which can throw in minimal/sandboxed hosts
+            UseCookies = false
         })
         {
             Timeout = TimeSpan.FromSeconds(30)
