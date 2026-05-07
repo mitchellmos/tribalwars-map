@@ -2,14 +2,6 @@
   "outputDir": "./maps",
   "worlds": [
     {
-      "world": "en148.tribalwars.net",
-      "duration": 1
-    },
-    {
-      "world": "en149.tribalwars.net",
-      "duration": 1
-    },
-    {
       "world": "en150.tribalwars.net",
       "duration": 1
     },
@@ -27,6 +19,10 @@
     },
     {
       "world": "en154.tribalwars.net",
+      "duration": 1
+    },
+    {
+      "world": "en155.tribalwars.net",
       "duration": 1
     }
   ],
