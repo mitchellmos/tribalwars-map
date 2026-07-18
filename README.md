@@ -20,8 +20,10 @@ Top Players, Top OD Players, Top ODA Players, Top ODD Players, Top Conquering Pl
 
 Simply open the provided `TWAUMM.sln` file and build targeting whatever configuration you want.
 
-### Adding Maps
+### World Registry
 
-Additional maps can be added based on the naming scheme given from the `World Info` link on the [home page](https://www.tribalwars.net/en-dk/).
+Worlds are loaded at startup from the shared [Tribal Wars configuration registry](https://github.com/mitchellmos/tribalwars-config). The registry URL is set through `worldRegistryUrl` in `TWAUMM/config.json`; the local config only contains repository-specific output and color settings.
 
-Generally, worlds follow the naming scheme of `en[number].tribalwars.net`, but the casual, speed, and HP servers are slightly different.
+Every listed market is supported. A world becomes active when its `startsAt` timestamp is reached. Its conquer-map duration uses `durationDays` when present and otherwise falls back to the registry's `defaultDurationDays`.
+
+The generator exits before touching map output if the registry is unavailable, malformed, uses an unsupported schema version, or contains no active worlds. World additions and removals should be made in the shared configuration repository rather than in this repository.

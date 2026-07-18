@@ -3,4 +3,5 @@
 bin/
 maps/
 TWAUMM/obj
+TWAUMM.Tests/obj
 .DS_Store

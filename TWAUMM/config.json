@@ -1,23 +1,6 @@
 {
   "outputDir": "./maps",
-  "worlds": [
-    {
-      "world": "en153.tribalwars.net",
-      "duration": 1
-    },
-    {
-      "world": "en154.tribalwars.net",
-      "duration": 1
-    },
-    {
-      "world": "en155.tribalwars.net",
-      "duration": 1
-    },
-    {
-      "world": "en156.tribalwars.net",
-      "duration": 1
-    }
-  ],
+  "worldRegistryUrl": "https://raw.githubusercontent.com/mitchellmos/tribalwars-config/main/worlds.json",
   "colors": [
     [ 0.0, 0.0, 0.0 ],
     [ 1.0, 0.0, 0.0 ],

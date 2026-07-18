@@ -1,28 +1,32 @@
-﻿using TWAUMM.Utility;
 using TWAUMM.Draw;
+using TWAUMM.Utility;
 
 namespace TWAUMM.Program
 {
     partial class Program
     {
-        static void Main(string[] args)
+        static async Task Main(string[] args)
         {
             var config = Config.Instance;
+            await config.RefreshConfigAsync();
 
-            //while (true)
-            //{
-              //  DelayToNextDay();
-                config.RefreshConfig();
-                if (!Directory.Exists(config.GetConfigInfo()?.outputDir))
-                {
-                    Directory.CreateDirectory(config.GetConfigInfo()?.outputDir);
-                }
-                IterateWorlds();
-          //  }
+            var configInfo = config.GetConfigInfo()
+                ?? throw new InvalidOperationException("Application config was not loaded.");
+            var registry = config.GetWorldRegistry()
+                ?? throw new InvalidOperationException("World registry was not loaded.");
+            var activeWorlds = registry.GetActiveWorlds(DateTimeOffset.UtcNow);
+
+            if (activeWorlds.Count == 0)
+            {
+                throw new InvalidDataException("The world registry contains no worlds that have started.");
+            }
+
+            Directory.CreateDirectory(configInfo.outputDir);
+            IterateWorlds(configInfo, registry, activeWorlds);
         }
 
         /// <summary>
-        /// Pause execution until the next day
+        /// Pause execution until the next day.
         /// </summary>
         static void DelayToNextDay()
         {
@@ -31,17 +35,17 @@ namespace TWAUMM.Program
         }
 
         /// <summary>
-        /// Cycles through all worlds in the config to generate maps
+        /// Cycles through all active worlds in the shared registry to generate maps.
         /// </summary>
-        static void IterateWorlds()
+        static void IterateWorlds(
+            AppConfig configInfo,
+            WorldRegistry registry,
+            IReadOnlyList<RegistryWorld> worlds)
         {
-            var config = Config.Instance;
-
-            config.GetConfigInfo()?.worlds?.ForEach(world =>
+            foreach (var world in worlds)
             {
-                var worldTag = WorldTag.GetWorldTag(world.world);
-                var worldPath = config.GetConfigInfo()?.outputDir + "/" + worldTag;
-                var worldUrl = WorldToUrl.GetUrl(world.world);
+                var duration = world.DurationDays ?? registry.DefaultDurationDays;
+                var worldPath = Path.Combine(configInfo.outputDir, world.Id);
 
                 if (!FileManager.WorldExistsOnDisk(worldPath))
                 {
@@ -53,22 +57,22 @@ namespace TWAUMM.Program
                 }
 
                 var tribes = Tribes.Tribes.Instance;
-                tribes.ReadTribeData(worldUrl);
+                tribes.ReadTribeData(world.BaseUrl);
 
                 var players = Players.Players.Instance;
-                players.ReadPlayerData(worldUrl);
+                players.ReadPlayerData(world.BaseUrl);
 
                 var villages = Villages.Villages.Instance;
-                villages.ReadVillageData(worldUrl);
+                villages.ReadVillageData(world.BaseUrl);
 
-                Conquers.Conquers.ReadConquerData(worldUrl, world.duration);
+                Conquers.Conquers.ReadConquerData(world.BaseUrl, duration);
 
-                Draws.DrawMaps(worldTag, world.duration);
+                Draws.DrawMaps(world.Id, duration);
 
                 tribes.ClearTribeData();
                 players.ClearPlayerData();
                 villages.ClearVillageData();
-            });
+            }
         }
     }
 }

@@ -13,7 +13,7 @@ concurrency:
 
 env:
   # 🔧 EDIT THESE to match your setup
-  DOTNET_VERSION: "7.0.x"                        # or 8.0.x if you upgraded
+  DOTNET_VERSION: "9.0.x"
   GENERATOR_CSProj: "TWAUMM/TWAUMM.csproj"       # path to your csproj
   GENERATOR_OUTPUT: "TWAUMM/maps"                # folder where PNGs end up
   TARGET_REPO: "mitchellmos/maps-website"        # website repo (owner/name)
@@ -37,10 +37,11 @@ jobs:
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
-      - name: Restore & Build
+      - name: Restore, Test & Build
         working-directory: generator
         run: |
-          dotnet restore "${GENERATOR_CSProj}"
+          dotnet restore TWAUMM.sln
+          dotnet test TWAUMM.sln -c Release --no-restore
           dotnet build "${GENERATOR_CSProj}" -c Release --no-restore
 
       - name: Run generator (produces PNGs)
