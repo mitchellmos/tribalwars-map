@@ -49,6 +49,9 @@ namespace TWAUMM.Utility
         [JsonPropertyName("market")]
         public required string Market { get; init; }
 
+        [JsonPropertyName("category")]
+        public required string Category { get; init; }
+
         [JsonPropertyName("startsAt")]
         public required string StartsAtValue { get; init; }
 
@@ -155,6 +158,11 @@ namespace TWAUMM.Utility
                 if (string.IsNullOrEmpty(world.Market) || !MarketPattern.IsMatch(world.Market))
                 {
                     throw new InvalidDataException($"{path}.market is invalid.");
+                }
+
+                if (string.IsNullOrEmpty(world.Category))
+                {
+                    throw new InvalidDataException($"{path}.category must not be empty.");
                 }
 
                 if (string.IsNullOrEmpty(world.StartsAtValue)

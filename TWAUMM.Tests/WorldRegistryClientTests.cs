@@ -20,6 +20,7 @@ public sealed class WorldRegistryClientTests
                   "name": "Nederland 99",
                   "url": "https://nl99.tribalwars.nl/",
                   "market": "nl",
+                  "category": "regular",
                   "startsAt": "2026-07-18T12:00:00+02:00",
                   "durationDays": 7
                 }
@@ -30,6 +31,7 @@ public sealed class WorldRegistryClientTests
         Assert.Equal((uint)2, registry.DefaultDurationDays);
         Assert.Equal(2, registry.Worlds.Count);
         Assert.Null(registry.Worlds[0].DurationDays);
+        Assert.Equal("regular", registry.Worlds[0].Category);
         Assert.Equal((uint)7, registry.Worlds[1].DurationDays);
         Assert.Equal("https://nl99.tribalwars.nl", registry.Worlds[1].BaseUrl);
     }
@@ -46,6 +48,7 @@ public sealed class WorldRegistryClientTests
                   "name": "Deutschland 200",
                   "url": "https://de200.die-staemme.de",
                   "market": "de",
+                  "category": "regular",
                   "startsAt": "2026-07-18T10:00:00Z"
                 }
                 """));
@@ -110,6 +113,7 @@ public sealed class WorldRegistryClientTests
         ValidRegistry().Replace("\"name\": \"World 156\"", "\"name\": \"\""),
         ValidRegistry().Replace("https://en156.tribalwars.net", "ftp://en156.tribalwars.net"),
         ValidRegistry().Replace("\"market\": \"en\"", "\"market\": \"EN\""),
+        ValidRegistry().Replace("\"category\": \"regular\"", "\"category\": \"\""),
         ValidRegistry().Replace("\"startsAt\": \"2026-06-17T09:00:00Z\"", "\"startsAt\": null"),
         ValidRegistry().Replace("\n      \"startsAt\": \"2026-06-17T09:00:00Z\"", ""),
         ValidRegistry().Replace("2026-06-17T09:00:00Z", "2026-06-17T09:00:00"),
@@ -163,6 +167,7 @@ public sealed class WorldRegistryClientTests
                   "name": "World 156",
                   "url": "https://en156.tribalwars.net",
                   "market": "en",
+                  "category": "regular",
                   "startsAt": "{{firstStart}}"
                 }{{secondWorld}}
               ]
@@ -178,6 +183,7 @@ public sealed class WorldRegistryClientTests
               "name": "World 156",
               "url": "https://en156.tribalwars.net",
               "market": "en",
+              "category": "regular",
               "startsAt": "2026-06-17T09:00:00Z"
             }
             """;
