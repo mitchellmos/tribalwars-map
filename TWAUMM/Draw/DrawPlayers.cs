@@ -189,7 +189,7 @@ namespace TWAUMM.Draw
                 );
             }
 
-            Common.DrawTopImageHeader(img, world, "Top Nobled Players Map (" + duration + "days)");
+            Common.DrawTopImageHeader(img, world, "Top Losing Players Map (" + duration + "days)");
             string outputFile = configInfo?.outputDir + "/" + world + "/topLossPlayers.png";
             img.SaveAsPng(outputFile);
             img.Dispose();

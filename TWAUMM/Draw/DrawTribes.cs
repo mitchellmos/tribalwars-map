@@ -146,7 +146,7 @@ namespace TWAUMM.Draw
                 }
                 Common.DrawImageTopInformation(
                     img,
-                    tribe.Value.name,
+                    tribe.Value.tag,
                     tribe.Value,
                     (Tribe tribe) => tribe.conquerPoints.ToString("N0") + " points",
                     (Tribe tribe) => tribe.conquers.Count.ToString("N0") + " villages",
@@ -183,7 +183,7 @@ namespace TWAUMM.Draw
                 Common.DrawPlayerVillages(img, tribe.Value.losses, zoom, 1, color);
                 Common.DrawImageTopInformation(
                     img,
-                    tribe.Value.name,
+                    tribe.Value.tag,
                     tribe.Value,
                     (Tribe tribe) => tribe.lossPoints.ToString("N0") + " points",
                     (Tribe tribe) => tribe.losses.Count.ToString("N0") + " villages",
@@ -192,7 +192,7 @@ namespace TWAUMM.Draw
                 );
             }
 
-            Common.DrawTopImageHeader(img, world, "Top Nobled Tribes Map (" + duration + "days)");
+            Common.DrawTopImageHeader(img, world, "Top Losing Tribes Map (" + duration + "days)");
             string outputFile = configInfo?.outputDir + "/" + world + "/topLossTribes.png";
             img.SaveAsPng(outputFile);
             img.Dispose();
