@@ -54,47 +54,33 @@ namespace TWAUMM.Draw
         {
             img.Mutate(x =>
                 x.DrawText(
+                    new RichTextOptions(font)
+                    {
+                        Origin = origin,
+                        TabWidth = 4,
+                        HorizontalAlignment = alignment
+                    },
                     text,
-                    font,
-                    color,
-                    origin
+                    Brushes.Solid(color)
                 )
             );
         }
 
         public static void DrawImageTextWithOutline(Image img, string text, Font font, PointF origin, HorizontalAlignment hAlignment, TextAlignment textAlignment, Rgba32 color, Rgba32 outline, float outlineThickness = 1.0f)
         {
-            // Draw outline first (draw multiple times with slight offsets to create outline effect)
-            var offsets = new[] { 
-                new PointF(-outlineThickness, -outlineThickness), 
-                new PointF(-outlineThickness, 0), 
-                new PointF(-outlineThickness, outlineThickness),
-                new PointF(0, -outlineThickness), 
-                new PointF(0, outlineThickness),
-                new PointF(outlineThickness, -outlineThickness), 
-                new PointF(outlineThickness, 0), 
-                new PointF(outlineThickness, outlineThickness)
-            };
-            
-            foreach (var offset in offsets)
-            {
-                img.Mutate(x =>
-                    x.DrawText(
-                        text,
-                        font,
-                        outline,
-                        new PointF(origin.X + offset.X, origin.Y + offset.Y)
-                    )
-                );
-            }
-            
-            // Draw main text on top
             img.Mutate(x =>
                 x.DrawText(
+                    new RichTextOptions(font)
+                    {
+                        Origin = origin,
+                        TabWidth = 4,
+                        HorizontalAlignment = hAlignment,
+                        VerticalAlignment = VerticalAlignment.Top,
+                        TextAlignment = textAlignment
+                    },
                     text,
-                    font,
-                    color,
-                    origin
+                    Brushes.Solid(color),
+                    Pens.Solid(outline, outlineThickness)
                 )
             );
         }
