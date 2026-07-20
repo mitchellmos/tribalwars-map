@@ -179,14 +179,8 @@ namespace TWAUMM.Draw
             {
                 var configColor = configInfo?.colors[(Int32)tribe.Key - 1];
                 Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2]);
-                foreach (var player in tribe.Value.players)
-                {
-                    Common.DrawPlayerVillages(img, player.conquers, zoom, 2, Common.charcoalColor);
-                }
-                foreach (var player in tribe.Value.players)
-                {
-                    Common.DrawPlayerVillages(img, player.conquers, zoom, 1, color);
-                }
+                Common.DrawPlayerVillages(img, tribe.Value.losses, zoom, 2, Common.charcoalColor);
+                Common.DrawPlayerVillages(img, tribe.Value.losses, zoom, 1, color);
                 Common.DrawImageTopInformation(
                     img,
                     tribe.Value.name,

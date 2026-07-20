@@ -10,6 +10,7 @@
             DrawPlayers.DrawTopODDPlayers(world);
             DrawPlayers.DrawTopODSPlayers(world);
             DrawPlayers.DrawTopConqPlayers(world, duration);
+            DrawPlayers.DrawTopLossPlayers(world, duration);
             DrawPlayers.DrawTopContinentPlayers(world);
 
             DrawTribes.DrawTopTribes(world);
@@ -17,6 +18,7 @@
             DrawTribes.DrawTopODATribes(world);
             DrawTribes.DrawTopODDTribes(world);
             DrawTribes.DrawTopConquerTribes(world, duration);
+            DrawTribes.DrawTopLossTribes(world, duration);
             DrawTribes.DrawTopContinentTribes(world);
 
             DrawVillages.DrawBarbarians(world);
