@@ -7,7 +7,7 @@ TribalWars Auto-Updating Map maker
 This project requires the following:
 
 ```
-Visual Studio 2022
+.NET 10 SDK or Visual Studio 2026 (18.0+)
 ```
 
 ### Supported Maps
