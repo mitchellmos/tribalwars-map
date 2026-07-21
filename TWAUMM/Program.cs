@@ -10,8 +10,7 @@ namespace TWAUMM.Program
             var config = Config.Instance;
             await config.RefreshConfigAsync();
 
-            var configInfo = config.GetConfigInfo()
-                ?? throw new InvalidOperationException("Application config was not loaded.");
+            var configInfo = config.GetRequiredConfigInfo();
             var registry = config.GetWorldRegistry()
                 ?? throw new InvalidOperationException("World registry was not loaded.");
             var activeWorlds = registry.GetActiveWorlds(DateTimeOffset.UtcNow);

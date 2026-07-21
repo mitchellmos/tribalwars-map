@@ -247,7 +247,8 @@ namespace TWAUMM.Utility
             _worldRegistry = registry;
         }
 
-        public AppConfig? GetConfigInfo() => _info;
+        public AppConfig GetRequiredConfigInfo() => _info
+            ?? throw new InvalidOperationException("Application config was not loaded.");
 
         public WorldRegistry? GetWorldRegistry() => _worldRegistry;
     }

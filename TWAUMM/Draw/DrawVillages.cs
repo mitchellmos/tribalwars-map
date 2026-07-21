@@ -13,7 +13,7 @@ namespace TWAUMM.Draw
         public static void DrawBarbarians(string world)
         {
             Image img = new Image<Rgba32>(1000, 1030);
-            var configInfo = Config.Instance.GetConfigInfo();
+            var configInfo = Config.Instance.GetRequiredConfigInfo();
             var zoom = Villages.Villages.Instance.GetZoom();
 
             float worldLength = 10.0f / (float)zoom;
@@ -37,7 +37,7 @@ namespace TWAUMM.Draw
             Common.DrawContinentDetails(img, worldLength, kLength, partialK);
             Common.DrawNoSidebarImageHeader(img, world, "Barbarian Villages");
 
-            string outputFile = configInfo?.outputDir + "/" + world + "/barbarians.png";
+            string outputFile = configInfo.outputDir + "/" + world + "/barbarians.png";
             img.SaveAsPng(outputFile);
             img.Dispose();
         }

@@ -12,7 +12,7 @@ namespace TWAUMM.Draw
     {
         private static void DrawTribesMap(Image img, Dictionary<UInt64, Tribe> tribes, Rgba32 borderColor, float alpha = 0.0f, Func<Tribe, string>? sidebarTopTextFunc = null, Func<Tribe, string>? sidebarBottomTextFunc = null)
         {
-            var configInfo = Config.Instance.GetConfigInfo();
+            var configInfo = Config.Instance.GetRequiredConfigInfo();
             var zoom = Villages.Villages.Instance.GetZoom();
 
             float worldLength = 10.0f / (float)zoom;
@@ -31,7 +31,7 @@ namespace TWAUMM.Draw
 
             foreach (KeyValuePair<UInt64, Tribe> tribe in tribes)
             {
-                var configColor = configInfo?.colors[(Int32)tribe.Key - 1];
+                var configColor = configInfo.colors[(Int32)tribe.Key - 1];
                 Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2], alpha);
                 var outlineColor = zoom < 2.0f ? color : borderColor;
                 foreach (var player in tribe.Value.players)
@@ -54,7 +54,7 @@ namespace TWAUMM.Draw
         private static void DrawTopTribesMap(string world, Dictionary<UInt64, Tribe> tribes, Func<Tribe, string> sidebarTopTextFunc, Func<Tribe, string> sidebarBottomTextFunc, string mapName, string filename)
         {
             Image img = new Image<Rgba32>(1250, 1030);
-            var configInfo = Config.Instance.GetConfigInfo();
+            var configInfo = Config.Instance.GetRequiredConfigInfo();
             DrawTribesMap(
                 img,
                 tribes,
@@ -64,7 +64,7 @@ namespace TWAUMM.Draw
                 sidebarBottomTextFunc
             );
             Common.DrawTopImageHeader(img, world, mapName);
-            string outputFile = configInfo?.outputDir + "/" + world + "/" + filename + ".png";
+            string outputFile = configInfo.outputDir + "/" + world + "/" + filename + ".png";
             img.SaveAsPng(outputFile);
             img.Dispose();
         }
@@ -126,7 +126,7 @@ namespace TWAUMM.Draw
                 Common.alpha
             );
 
-            var configInfo = Config.Instance.GetConfigInfo();
+            var configInfo = Config.Instance.GetRequiredConfigInfo();
             var zoom = Villages.Villages.Instance.GetZoom();
 
             float worldLength = 10.0f / (float)zoom;
@@ -137,7 +137,7 @@ namespace TWAUMM.Draw
 
             foreach (var tribe in Tribes.Tribes.Instance.GetTopConquerTribes())
             {
-                var configColor = configInfo?.colors[(Int32)tribe.Key - 1];
+                var configColor = configInfo.colors[(Int32)tribe.Key - 1];
                 Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2]);
                 foreach (var player in tribe.Value.players)
                 {
@@ -156,7 +156,7 @@ namespace TWAUMM.Draw
             }
 
             Common.DrawTopImageHeader(img, world, "Top Nobling Tribes Map (" + duration + "days)");
-            string outputFile = configInfo?.outputDir + "/" + world + "/topConqTribes.png";
+            string outputFile = configInfo.outputDir + "/" + world + "/topConqTribes.png";
             img.SaveAsPng(outputFile);
             img.Dispose();
         }
@@ -166,7 +166,7 @@ namespace TWAUMM.Draw
             Image img = new Image<Rgba32>(1250, 1030);
             DrawTribesMap(img, Tribes.Tribes.Instance.GetTopLossTribes(), Common.alphaCharcoalColor, Common.alpha);
 
-            var configInfo = Config.Instance.GetConfigInfo();
+            var configInfo = Config.Instance.GetRequiredConfigInfo();
             var zoom = Villages.Villages.Instance.GetZoom();
 
             float worldLength = 10.0f / (float)zoom;
@@ -177,7 +177,7 @@ namespace TWAUMM.Draw
 
             foreach (var tribe in Tribes.Tribes.Instance.GetTopLossTribes())
             {
-                var configColor = configInfo?.colors[(Int32)tribe.Key - 1];
+                var configColor = configInfo.colors[(Int32)tribe.Key - 1];
                 Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2]);
                 Common.DrawPlayerVillages(img, tribe.Value.losses, zoom, 2, Common.charcoalColor);
                 Common.DrawPlayerVillages(img, tribe.Value.losses, zoom, 1, color);
@@ -193,7 +193,7 @@ namespace TWAUMM.Draw
             }
 
             Common.DrawTopImageHeader(img, world, "Top Losing Tribes Map (" + duration + "days)");
-            string outputFile = configInfo?.outputDir + "/" + world + "/topLossTribes.png";
+            string outputFile = configInfo.outputDir + "/" + world + "/topLossTribes.png";
             img.SaveAsPng(outputFile);
             img.Dispose();
         }
@@ -201,7 +201,7 @@ namespace TWAUMM.Draw
         public static void DrawTopContinentTribes(string world)
         {
             Image img = new Image<Rgba32>(1000, 1030);
-            var configInfo = Config.Instance.GetConfigInfo();
+            var configInfo = Config.Instance.GetRequiredConfigInfo();
             var zoom = Villages.Villages.Instance.GetZoom();
 
             float worldLength = 10.0f / (float)zoom;
@@ -235,7 +235,7 @@ namespace TWAUMM.Draw
 
                     if (!drawnTribeRanks.Contains(continentTopTribes[1].rank))
                     {
-                        var configColor = configInfo?.colors[colorIndex];
+                        var configColor = configInfo.colors[colorIndex];
                         Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2]);
                         var outlineColor = zoom < 2.0f ? color : Common.charcoalColor;
 
@@ -335,7 +335,7 @@ namespace TWAUMM.Draw
             }
 
             Common.DrawNoSidebarImageHeader(img, world, "Continent Dominance Tribes Map");
-            string outputFile = configInfo?.outputDir + "/" + world + "/topDominanceTribes.png";
+            string outputFile = configInfo.outputDir + "/" + world + "/topDominanceTribes.png";
             img.SaveAsPng(outputFile);
             img.Dispose();
         }

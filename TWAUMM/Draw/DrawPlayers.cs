@@ -12,7 +12,7 @@ namespace TWAUMM.Draw
     {
         private static void DrawPlayersMap(Image img, Dictionary<UInt64, Player> players, Rgba32 borderColor, float alpha = 0.0f, Func<Player, string>? sidebarTopTextFunc = null, Func<Player, string>? sidebarBottomTextFunc = null)
         {
-            var configInfo = Config.Instance.GetConfigInfo();
+            var configInfo = Config.Instance.GetRequiredConfigInfo();
             var zoom = Villages.Villages.Instance.GetZoom();
 
             float worldLength = 10.0f / (float)zoom;
@@ -31,7 +31,7 @@ namespace TWAUMM.Draw
 
             foreach (KeyValuePair<UInt64, Player> player in players)
             {
-                var configColor = configInfo?.colors[(Int32)player.Key - 1];
+                var configColor = configInfo.colors[(Int32)player.Key - 1];
                 Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2], alpha);
                 var outlineColor = zoom < 2.0f ? color : borderColor;
                 Common.DrawPlayerVillages(img, player.Value.villages, zoom, 1, outlineColor);
@@ -48,7 +48,7 @@ namespace TWAUMM.Draw
         private static void DrawTopPlayersMap(string world, Dictionary<UInt64, Player> players, string mapName, string filename, Func<Player, string> sidebarTopTextFunc, Func<Player, string> sidebarBottomTextFunc)
         {
             Image img = new Image<Rgba32>(1250, 1030);
-            var configInfo = Config.Instance.GetConfigInfo();
+            var configInfo = Config.Instance.GetRequiredConfigInfo();
             DrawPlayersMap(
                 img,
                 players,
@@ -58,7 +58,7 @@ namespace TWAUMM.Draw
                 sidebarBottomTextFunc
             );
             Common.DrawTopImageHeader(img, world, mapName);
-            string outputFile = configInfo?.outputDir + "/" + world + "/" + filename + ".png";
+            string outputFile = configInfo.outputDir + "/" + world + "/" + filename + ".png";
             img.SaveAsPng(outputFile);
             img.Dispose();
         }
@@ -127,7 +127,7 @@ namespace TWAUMM.Draw
             Image img = new Image<Rgba32>(1250, 1030);
             DrawPlayersMap(img, Players.Players.Instance.GetTopConqerPlayers(), Common.alphaCharcoalColor, Common.alpha);
 
-            var configInfo = Config.Instance.GetConfigInfo();
+            var configInfo = Config.Instance.GetRequiredConfigInfo();
             var zoom = Villages.Villages.Instance.GetZoom();
 
             float worldLength = 10.0f / (float)zoom;
@@ -138,7 +138,7 @@ namespace TWAUMM.Draw
 
             foreach (var player in Players.Players.Instance.GetTopConqerPlayers())
             {
-                var configColor = configInfo?.colors[(Int32)player.Key - 1];
+                var configColor = configInfo.colors[(Int32)player.Key - 1];
                 Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2]);
                 Common.DrawPlayerVillages(img, player.Value.conquers, zoom, 2, Common.charcoalColor);
                 Common.DrawPlayerVillages(img, player.Value.conquers, zoom, 1, color);
@@ -153,7 +153,7 @@ namespace TWAUMM.Draw
                 );
             }
             Common.DrawTopImageHeader(img, world, "Top Nobling Players Map (" + duration + "days)");
-            string outputFile = configInfo?.outputDir + "/" + world + "/topConqPlayers.png";
+            string outputFile = configInfo.outputDir + "/" + world + "/topConqPlayers.png";
             img.SaveAsPng(outputFile);
             img.Dispose();
         }
@@ -163,7 +163,7 @@ namespace TWAUMM.Draw
             Image img = new Image<Rgba32>(1250, 1030);
             DrawPlayersMap(img, Players.Players.Instance.GetTopLossPlayers(), Common.alphaCharcoalColor, Common.alpha);
 
-            var configInfo = Config.Instance.GetConfigInfo();
+            var configInfo = Config.Instance.GetRequiredConfigInfo();
             var zoom = Villages.Villages.Instance.GetZoom();
 
             float worldLength = 10.0f / (float)zoom;
@@ -174,7 +174,7 @@ namespace TWAUMM.Draw
 
             foreach (var player in Players.Players.Instance.GetTopLossPlayers())
             {
-                var configColor = configInfo?.colors[(Int32)player.Key - 1];
+                var configColor = configInfo.colors[(Int32)player.Key - 1];
                 Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2]);
                 Common.DrawPlayerVillages(img, player.Value.losses, zoom, 2, Common.charcoalColor);
                 Common.DrawPlayerVillages(img, player.Value.losses, zoom, 1, color);
@@ -190,7 +190,7 @@ namespace TWAUMM.Draw
             }
 
             Common.DrawTopImageHeader(img, world, "Top Losing Players Map (" + duration + "days)");
-            string outputFile = configInfo?.outputDir + "/" + world + "/topLossPlayers.png";
+            string outputFile = configInfo.outputDir + "/" + world + "/topLossPlayers.png";
             img.SaveAsPng(outputFile);
             img.Dispose();
         }
@@ -198,7 +198,7 @@ namespace TWAUMM.Draw
         public static void DrawTopContinentPlayers(string world)
         {
             Image img = new Image<Rgba32>(1000, 1030);
-            var configInfo = Config.Instance.GetConfigInfo();
+            var configInfo = Config.Instance.GetRequiredConfigInfo();
             var zoom = Villages.Villages.Instance.GetZoom();
 
             float worldLength = 10.0f / (float)zoom;
@@ -232,7 +232,7 @@ namespace TWAUMM.Draw
 
                     if (!drawnPlayerRanks.Contains(continentTopPlayers[1].rank))
                     {
-                        var configColor = configInfo?.colors[colorIndex];
+                        var configColor = configInfo.colors[colorIndex];
                         Rgba32 color = new Rgba32(configColor[0], configColor[1], configColor[2]);
                         var outlineColor = zoom < 2.0f ? color : Common.charcoalColor;
 
@@ -326,7 +326,7 @@ namespace TWAUMM.Draw
             }
 
             Common.DrawNoSidebarImageHeader(img, world, "Continent Dominance Players Map");
-            string outputFile = configInfo?.outputDir + "/" + world + "/topDominancePlayers.png";
+            string outputFile = configInfo.outputDir + "/" + world + "/topDominancePlayers.png";
             img.SaveAsPng(outputFile);
             img.Dispose();
         }

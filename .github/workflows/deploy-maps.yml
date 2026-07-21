@@ -13,7 +13,7 @@ concurrency:
 
 env:
   # 🔧 EDIT THESE to match your setup
-  DOTNET_VERSION: "9.0.x"
+  DOTNET_VERSION: "10.0.x"
   GENERATOR_CSProj: "TWAUMM/TWAUMM.csproj"       # path to your csproj
   GENERATOR_OUTPUT: "TWAUMM/maps"                # folder where PNGs end up
   TARGET_REPO: "mitchellmos/maps-website"        # website repo (owner/name)
