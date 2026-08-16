@@ -27,3 +27,7 @@ Worlds are loaded at startup from the shared [Tribal Wars configuration registry
 Every listed market is supported. A world becomes active when its `startsAt` timestamp is reached. Its conquer-map duration uses `durationDays` when present and otherwise falls back to the registry's `defaultDurationDays`.
 
 The generator exits before touching map output if the registry is unavailable, malformed, uses an unsupported schema version, or contains no active worlds. World additions and removals should be made in the shared configuration repository rather than in this repository.
+
+### Failure notifications
+
+Set the optional `DISCORD_WEBHOOK_URL` environment variable to an HTTPS Discord webhook URL to receive an alert when a world fails and a summary after a run with failures. A failed world does not prevent the remaining active worlds from being processed, but the process exits with code `1` after the run so scheduled jobs still report the failure. Discord delivery errors are logged and never stop map generation.

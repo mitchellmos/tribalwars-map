@@ -2,6 +2,19 @@ using System.Net;
 
 namespace TWAUMM.Utility
 {
+    public sealed class DownloadException : Exception
+    {
+        public string Uri { get; }
+        public HttpStatusCode? StatusCode { get; }
+
+        public DownloadException(string uri, Exception innerException)
+            : base($"Failed to download {uri}.", innerException)
+        {
+            Uri = uri;
+            StatusCode = (innerException as HttpRequestException)?.StatusCode;
+        }
+    }
+
     public static class Downloader
     {
         // Reuse one HttpClient
@@ -49,7 +62,7 @@ namespace TWAUMM.Utility
             catch (Exception ex)
             {
                 Console.WriteLine($"[Downloader] ERROR for {uri}: {ex.GetType().Name} - {ex.Message}");
-                throw;
+                throw new DownloadException(uri, ex);
             }
         }
     }
