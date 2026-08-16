@@ -87,7 +87,7 @@ namespace TWAUMM.Draw
 
         public static void DrawTopImageHeader(Image img, string world, string mapname)
         {
-            var font = Fonts.Instance.GetFont("Arial Unicode MS", 14.0f);
+            var font = Fonts.Instance.GetFont(14.0f);
 
             var dateTime = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTime.UtcNow, "GMT Standard Time").ToString("dddd, dd MMMM yyyy HH:mm", CultureInfo.InvariantCulture);
 
@@ -99,7 +99,7 @@ namespace TWAUMM.Draw
 
         public static void DrawNoSidebarImageHeader(Image img, string world, string mapname)
         {
-            var font = Fonts.Instance.GetFont("Arial Unicode MS", 14.0f);
+            var font = Fonts.Instance.GetFont(14.0f);
 
             var dateTime = TimeZoneInfo.ConvertTimeBySystemTimeZoneId(DateTime.UtcNow, "GMT Standard Time").ToString("dddd, dd MMMM yyyy HH:mm", CultureInfo.InvariantCulture);
 
@@ -111,7 +111,7 @@ namespace TWAUMM.Draw
 
         public static void DrawImageTopInformation<T>(Image img, string name, T obj, Func<T, string> topTextFunc, Func<T, string> bottomTextFunc, UInt64 index, Rgba32 color)
         {
-            var font = Fonts.Instance.GetFont("Arial Unicode MS", 12.0f);
+            var font = Fonts.Instance.GetFont(12.0f);
 
             var colorBorderRect = new Rectangle(
                 1014,
@@ -151,7 +151,7 @@ namespace TWAUMM.Draw
                 return; // Skip drawing if invalid
             }
 
-            var font = Fonts.Instance.GetFont("Arial Unicode MS", 10.0f);
+            var font = Fonts.Instance.GetFont(10.0f);
 
             for (UInt64 index = 0; (float)index < (float)kLength * worldLength; index += kLength)
             {

@@ -31,3 +31,7 @@ The generator exits before touching map output if the registry is unavailable, m
 ### Failure notifications
 
 Set the optional `DISCORD_WEBHOOK_URL` environment variable to an HTTPS Discord webhook URL to receive an alert when a world fails and a summary after a run with failures. A failed world does not prevent the remaining active worlds from being processed, but the process exits with code `1` after the run so scheduled jobs still report the failure. Discord delivery errors are logged and never stop map generation.
+
+### Third-party assets
+
+Map text is rendered with Noto Sans. The bundled font files are licensed under the SIL Open Font License 1.1; see `THIRD-PARTY-LICENSES/NotoSans-OFL.txt`.

@@ -20,9 +20,12 @@
   </ItemGroup>
   
   <ItemGroup>
-    <None Update="arialuni.ttf">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    <None Update="fonts/*.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Include="..\THIRD-PARTY-LICENSES\NotoSans-OFL.txt"
+          Link="THIRD-PARTY-LICENSES\NotoSans-OFL.txt"
+          CopyToOutputDirectory="PreserveNewest" />
     <None Update="config.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

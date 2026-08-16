@@ -258,8 +258,8 @@ namespace TWAUMM.Draw
 
             // draw each continent's top two tribe percentage information after drawing villages
             // this avoids the possibility that a tribe's villages might overlap the details
-            var firstFont = Fonts.Instance.GetFont("Arial Unicode MS", 10 + zoom, FontStyle.Regular);
-            var secondFont = Fonts.Instance.GetFont("Arial Unicode MS", 8 + zoom, FontStyle.Regular);
+            var firstFont = Fonts.Instance.GetFont(10 + zoom, FontStyle.Regular);
+            var secondFont = Fonts.Instance.GetFont(8 + zoom, FontStyle.Regular);
             for (var yContinentNumber = startContinentNumber; yContinentNumber < endContinentNumber; yContinentNumber++)
             {
                 for (var xContinentNumber = startContinentNumber; xContinentNumber < endContinentNumber; xContinentNumber++)
